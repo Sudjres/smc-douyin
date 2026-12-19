@@ -1065,7 +1065,7 @@ function loadState() {
   if (typeof p.ip !== 'string') p.ip = '北京';
   if (typeof p.useCurrent !== 'boolean') p.useCurrent = false;
   if (!('cover' in p)) p.cover = null;
-  if (!('avatar' in p)) p.avatar = null;
+  if (!('avatar' in p) || !p.avatar) p.avatar = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wm1IbdR2uoLc4EximhOclpNDnof';
   if (!('pendant' in p)) p.pendant = null;
   return s;
 }
@@ -2998,8 +2998,9 @@ function fmtSize(n) { if (n >= 1073741824) return (n / 1073741824).toFixed(2) + 
 function chatTime(t) { const d = new Date(t || Date.now()); return d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0'); }
 function chatAvatarHTML(from) {
   if (from === 'me') {
-    if (state.avatar && String(state.avatar).startsWith('data:')) return `<div class="chat-ava" style="padding:0;overflow:hidden;"><img src="${state.avatar}" style="width:100%;height:100%;object-fit:cover;"></div>`;
-    return `<div class="chat-ava">${esc(state.avatar || '😀')}</div>`;
+    const myav = (state.profile && state.profile.avatar) || state.avatar;
+    if (myav) return `<div class="chat-ava" style="padding:0;overflow:hidden;"><img src="${myav}" style="width:100%;height:100%;object-fit:cover;"></div>`;
+    return `<div class="chat-ava">😀</div>`;
   }
   const f = FRIENDS.find(x => x.name === activeChatName); return `<div class="chat-ava">${(f && f.emoji) || '🙂'}</div>`;
 }
