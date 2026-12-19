@@ -1,4 +1,4 @@
-# SMC抖音版（刷一刷）
+# douyin（刷一刷）
 
 仿抖音的短视频 App「刷一刷」，全部功能都在 `SMC/index.html` 里，通过 WKWebView 装进 iOS App。
 
